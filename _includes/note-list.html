@@ -1,6 +1,6 @@
 <section aria-labelledby="weekly">
   <div class="list-head">
-    <h2 id="weekly">Weekly notes</h2>
+    <h2 id="weekly">{{ page.notes_heading | default: "Weekly notes" | escape }}</h2>
     <div class="search" hidden>
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6"/></svg>
       <input id="search" type="search" placeholder="Search notes" aria-label="Search notes by week or topic" autocomplete="off">

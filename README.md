@@ -1,6 +1,6 @@
 # Jiacheng Min
 
-[About](https://jiachengmin2025.github.io/) · [Research](https://jiachengmin2025.github.io/research/) · [Teaching](https://jiachengmin2025.github.io/teaching/) · [ACTL30004](https://jiachengmin2025.github.io/teaching/actl30004/)
+[About](https://jiachengmin2025.github.io/) · [Research](https://jiachengmin2025.github.io/research/) · [Teaching](https://jiachengmin2025.github.io/teaching/) · [ACTL30004](https://jiachengmin2025.github.io/teaching/actl30004/) · [ACTL40004](https://jiachengmin2025.github.io/teaching/actl40004/)
 
 ## Editing on GitHub
 
@@ -14,7 +14,9 @@ Open a file below, click the pencil, edit the text and select **Commit changes**
 | Teaching overview, text and links | [_pages/teaching.md](_pages/teaching.md) |
 | Courses and other teaching material | [_teaching/](_teaching/) |
 | ACTL30004 title, term and introduction | [_teaching/actl30004.md](_teaching/actl30004.md) |
-| One week of notes | [_teaching/actl30004/](_teaching/actl30004/) |
+| ACTL30004 weekly notes | [_teaching/actl30004/](_teaching/actl30004/) |
+| ACTL40004 title, term and introduction | [_teaching/actl40004.md](_teaching/actl40004.md) |
+| ACTL40004 weekly notes and exercises | [_teaching/actl40004/](_teaching/actl40004/) |
 | Navigation | [_data/navigation.yml](_data/navigation.yml) |
 | Name in the header | [_config.yml](_config.yml) |
 
