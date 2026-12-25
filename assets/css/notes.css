@@ -20,7 +20,7 @@ aside,.chapter{min-width:0}
 .contents nav a.link-h3{font-size:.885rem;padding-left:25px;color:var(--muted)}
 .contents nav a[aria-current]{color:var(--accent);background:var(--soft);box-shadow:inset 2px 0 var(--accent)}
 .chapter{max-width:840px}
-.maths{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.65;color:#1d2c29;overflow-wrap:break-word}
+.maths{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.65;color:var(--text);overflow-wrap:break-word}
 .maths h2{font-size:2.05rem;letter-spacing:-.028em;line-height:1.12;margin:1.85em 0 .8em;border-top:1px solid var(--line);padding-top:1.2em}
 .maths h2:first-child{border:0;margin-top:0;padding-top:0}
 .maths h3{font-size:1.56rem;font-weight:500;line-height:1.2;color:var(--accent);margin:1.6em 0 .85em;letter-spacing:-.018em}
@@ -28,17 +28,17 @@ aside,.chapter{min-width:0}
 .maths li::marker{color:var(--accent)}
 .maths ul,.maths ol{padding-inline-start:1.25em;margin-bottom:.95em}
 .maths p{margin-block:.65em}
-.maths code{font-size:.87em;font-family:ui-monospace,Menlo,Consolas,monospace;color:#064d42;background:#eff4f0;padding:.1em .2em;border-radius:3px;white-space:pre-wrap;overflow-wrap:anywhere}
+.maths code{font-size:.87em;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent);background:var(--soft);padding:.1em .2em;border-radius:3px;white-space:pre-wrap;overflow-wrap:anywhere}
 .maths figure{margin:24px auto}.maths figure img{max-width:100%;height:auto}
 .maths math{font-family:XITS,math;font-size:1.09em;line-height:normal}
 .maths math annotation{display:none}
-.equation,.table-scroll,.inline-equation{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#96b8ac #e8efeb}
+.equation,.table-scroll,.inline-equation{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--underline) var(--soft)}
 .equation{display:block;min-width:0;padding:.68rem .2rem;margin:.5em 0}
 .equation math{width:max-content;margin-inline:auto}
 .inline-equation{display:inline-block;vertical-align:middle;padding:3px;line-height:1}
-.equation:focus,.inline-equation:focus,.table-scroll:focus{outline:2px solid #8ac1b0}
+.equation:focus,.inline-equation:focus,.table-scroll:focus{outline:2px solid var(--accent)}
 .table-scroll{margin:1.1em 0}
-table{border-collapse:collapse;min-width:100%;border-block:1px solid #95aba1}
+table{border-collapse:collapse;min-width:100%;border-block:1px solid var(--underline)}
 td,th{padding:.7em .85em;font-size:1rem;border-bottom:1px solid var(--line)}
 th{background:var(--soft);font:500 1rem var(--sans);text-align:left}
 .pager{margin-top:48px;border-top:1px solid var(--line);padding-top:24px;align-items:flex-start}
