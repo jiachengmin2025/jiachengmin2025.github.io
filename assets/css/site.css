@@ -1,12 +1,14 @@
 @font-face{font-family:EB;src:url(../fonts/EBGaramond-Regular.otf) format("opentype");font-display:swap}
 @font-face{font-family:EB;src:url(../fonts/EBGaramond-Medium.otf) format("opentype");font-weight:500;font-display:swap}
 :root{
-  --ink:#1c2826;
-  --text:#2d3937;
-  --muted:#576461;
-  --line:#e1e5e3;
-  --accent:#175e51;
-  --soft:#f1f6f4;
+  --accent:#000F46;
+  --ink:var(--accent);
+  --text:#252F42;
+  --muted:#515F76;
+  --line:#DDE4EE;
+  --soft:#F1F5FA;
+  --rule:#C3CEDF;
+  --underline:#8399BB;
   --title:EB,Georgia,serif;
   --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
@@ -20,7 +22,7 @@ a:hover,button:hover{color:var(--accent);text-decoration:underline;text-underlin
 input,button{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
 [hidden]{display:none!important}
-::selection{background:#d8ebe5}
+::selection{background:#D7E5FA}
 .skip{position:fixed;z-index:9;left:8px;top:-100px;padding:8px;background:white}
 .skip:focus{top:8px}
 .wrap{width:min(89%,920px);margin-inline:auto}
@@ -38,12 +40,12 @@ footer{color:var(--muted);font-size:.935rem}
 .term span{margin:0 5px}
 .course-head h1{font-size:clamp(2.45rem,5vw,3.45rem);margin-top:6px;letter-spacing:-.04em}
 #no-results button,.all{color:var(--accent)}
-.list-head{margin-bottom:6px;border-bottom:1px solid #c3ceca;padding-bottom:10px}
+.list-head{margin-bottom:6px;border-bottom:1px solid var(--rule);padding-bottom:10px}
 .list-head h2,.bibliography h2{font:500 1.8rem/1.25 var(--title)}
-.search{gap:8px;border:1px solid #d8dfdc;border-radius:5px;padding:0 10px;color:var(--muted);max-width:100%}
+.search{gap:8px;border:1px solid var(--rule);border-radius:5px;padding:0 10px;color:var(--muted);max-width:100%}
 .search .icon{width:16px;height:16px;flex:none}
 .search input{width:174px;min-width:0;line-height:1.35;border:none;outline:none;background:transparent;padding:7px 0;color:var(--ink);font-size:.95rem}
-.search input::placeholder{color:#65726e}
+.search input::placeholder{color:var(--muted)}
 .search:focus-within{outline:2px solid var(--accent)}
 .note-list{list-style:none;padding:0}
 .note-list li{border-bottom:1px solid var(--line)}
@@ -54,14 +56,14 @@ footer{color:var(--muted);font-size:.935rem}
 #results{color:var(--muted);font-size:.94rem;padding-top:8px}
 #no-results{padding:12px 0}
 .bibliography section+section{margin-top:34px}
-.bibliography h2{padding-bottom:12px;border-bottom:1px solid #c3ceca}
+.bibliography h2{padding-bottom:12px;border-bottom:1px solid var(--rule)}
 .citation{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:22px;padding:20px 0 4px}
 .year{color:var(--muted);font-size:.95rem;line-height:1.7}
 .citation h3{font:500 1.12rem/1.45 var(--sans);letter-spacing:-.012em;color:var(--accent);max-width:710px;margin-bottom:8px}
 .citation p{font-size:.965rem;line-height:1.55;margin-top:3px}
 .citation p+p{color:var(--muted)}
 .citation .references{display:flex;gap:21px;margin-top:10px}
-.references a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9ebdb4}
+.references a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--underline)}
 .references a:hover{text-decoration-color:currentColor}
 
 footer{margin-top:54px;border-top:1px solid var(--line);padding:22px 0 32px}
@@ -99,7 +101,7 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding:22px 0 32px}
 .biography{max-width:43rem;margin-top:34px}
 .biography p{font-size:1.09rem;line-height:1.78;text-wrap:pretty}
 .biography p+p{margin-top:1.1em}
-.biography a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#92b5a9;text-underline-offset:4px}
+.biography a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--underline);text-underline-offset:4px}
 .biography a:hover{text-decoration-color:currentColor}
 .citation+.citation{margin-top:18px;border-top:1px solid var(--line)}
 .references{flex-wrap:wrap}
