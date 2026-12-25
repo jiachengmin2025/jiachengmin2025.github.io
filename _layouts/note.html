@@ -6,7 +6,7 @@ layout: default
 <main class="wrap reader" id="main">
   <header class="reader-head">
     <div class="crumb"><a href="{{ course.url | relative_url }}#weekly">All weekly notes</a></div>
-    <h1>{{ page.title | escape }}</h1>
+    <h1>{% include week-title.html note=page %}</h1>
     <div class="byline">
       <p>{% if page.author %}{{ page.author | escape }}<span>{{ course.semester | escape }}</span>{% else %}{{ course.semester | escape }}{% endif %}</p>
     </div>

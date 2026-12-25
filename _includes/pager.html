@@ -3,13 +3,15 @@
     {% if note.url == page.url %}
       {% unless forloop.first %}
         {% assign prior = forloop.index0 | minus: 1 %}
-        <a href="{{ notes[prior].url | relative_url }}"><span>Previous</span>{{ notes[prior].title | escape }}</a>
+        {% assign neighbour = notes[prior] %}
+        <a href="{{ neighbour.url | relative_url }}"><span>Previous</span>{% include week-title.html note=neighbour %}</a>
       {% else %}
         <a href="{{ course.url | relative_url }}#weekly"><span>{{ page.course | escape }}</span>All weekly notes</a>
       {% endunless %}
       {% unless forloop.last %}
         {% assign following = forloop.index %}
-        <a href="{{ notes[following].url | relative_url }}"><span>Next</span>{{ notes[following].title | escape }}</a>
+        {% assign neighbour = notes[following] %}
+        <a href="{{ neighbour.url | relative_url }}"><span>Next</span>{% include week-title.html note=neighbour %}</a>
       {% else %}
         <a href="{{ course.url | relative_url }}#weekly"><span>{{ page.course | escape }}</span>All weekly notes</a>
       {% endunless %}

@@ -9,8 +9,8 @@
   <p id="results" role="status" hidden></p>
   <ol class="note-list">
     {% for note in notes %}
-      <li data-week="{{ note.weeks | join: ' ' }}" data-text="{{ note.content | strip_html | normalize_whitespace | escape }}">
-        <a class="week-link" href="{{ note.url | relative_url }}"><span class="week-title">{{ note.title | escape }}</span></a>
+      <li data-week="{{ note.weeks | join: ' ' }}" data-text="{{ note.title | escape }} {{ note.content | strip_html | normalize_whitespace | escape }}">
+        <a class="week-link" href="{{ note.url | relative_url }}"><span class="week-title">{% include week-title.html note=note %}</span></a>
       </li>
     {% endfor %}
   </ol>

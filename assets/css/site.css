@@ -1,10 +1,10 @@
 @font-face{font-family:EB;src:url(../fonts/EBGaramond-Regular.otf) format("opentype");font-display:swap}
 @font-face{font-family:EB;src:url(../fonts/EBGaramond-Medium.otf) format("opentype");font-weight:500;font-display:swap}
 :root{
-  --accent:#000F46;
+  --accent:#00336B;
   --ink:var(--accent);
-  --text:#252F42;
-  --muted:#515F76;
+  --text:var(--accent);
+  --muted:#194875;
   --line:#DDE4EE;
   --soft:#F1F5FA;
   --rule:#C3CEDF;

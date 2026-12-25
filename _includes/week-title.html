@@ -1,0 +1,5 @@
+{%- if include.note.weeks.size > 0 -%}
+  Week {{ include.note.weeks | join: ' & ' | escape }} Notes
+{%- else -%}
+  {{ include.note.title | escape }}
+{%- endif -%}

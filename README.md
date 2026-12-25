@@ -16,7 +16,7 @@ Open a file below, click the pencil, edit the text and select **Commit changes**
 | ACTL30004 title, term and introduction | [_teaching/actl30004.md](_teaching/actl30004.md) |
 | ACTL30004 weekly notes | [_teaching/actl30004/](_teaching/actl30004/) |
 | ACTL40004 title, term and introduction | [_teaching/actl40004.md](_teaching/actl40004.md) |
-| ACTL40004 weekly notes and exercises | [_teaching/actl40004/](_teaching/actl40004/) |
+| ACTL40004 weekly notes | [_teaching/actl40004/](_teaching/actl40004/) |
 | Navigation | [_data/navigation.yml](_data/navigation.yml) |
 | Name in the header | [_config.yml](_config.yml) |
 
@@ -37,7 +37,7 @@ Write the material here. Use ## for a heading or [a link](https://example.org/).
 
 For a course, copy [the ACTL30004 file](_teaching/actl30004.md) to a new file in `_teaching/`, change the course code, title, term and order, then add any introduction below the second `---`. A course works with or without weekly notes.
 
-To add a note, create a file in the course folder, using a two-digit week number in its name. Follow the [Week 2 example](_teaching/actl30004/week-02.md). Match `course` to the course code, enter the original title, and set `weeks` to e.g. `[2]` or `[6, 7]`. Headings, search and previous/next links are built from the notes. Use the backticks shown here to protect LaTeX in Markdown.
+To add a note, create a file in the course folder, using a two-digit week number in its name. Follow the [Week 2 example](_teaching/actl30004/week-02.md). Match `course` to the course code, enter the original title, and set `weeks` to e.g. `[2]` or `[6, 7]`. The website uses `weeks` for titles such as `Week 2 Notes` or `Week 6 & 7 Notes`. The original title remains searchable. Headings and previous/next links are built from the notes. Use the backticks shown here to protect LaTeX in Markdown.
 
 ```markdown
 ## Section title
