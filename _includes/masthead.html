@@ -1,5 +1,4 @@
 <header class="mast wrap">
-  <a class="identity" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
   <nav class="primary" aria-label="Main">
     {% for item in site.data.navigation.main %}
       <a href="{{ item.url | relative_url }}"{% if page.nav == item.key %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
