@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% assign course = site.teaching | where: "code", page.course | first %}
+{% assign notes = site.teaching | where: "layout", "note" | where: "course", page.course | sort: "path" %}
+<main class="wrap reader" id="main">
+  <header class="reader-head">
+    <div class="crumb"><a href="{{ course.url | relative_url }}#weekly">All weekly notes</a></div>
+    <h1>{{ page.title | escape }}</h1>
+    <div class="byline">
+      <p>{% if page.author %}{{ page.author | escape }}<span>{{ course.semester | escape }}</span>{% else %}{{ course.semester | escape }}{% endif %}</p>
+    </div>
+  </header>
+  <div class="reading-grid">
+    <aside>
+      <details class="contents" open>
+        <summary>On this page</summary>
+        <nav aria-label="On this page"></nav>
+        <a class="all" href="{{ course.url | relative_url }}#weekly">All weekly notes</a>
+      </details>
+    </aside>
+    <div class="chapter">
+      <article class="maths">{{ content }}</article>
+      {% include pager.html %}
+    </div>
+  </div>
+</main>

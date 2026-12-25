@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+  {% if page.layout == 'about' %}<meta name="description" content="{{ page.content | strip_html | strip_newlines | strip | escape }}">{% endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% if page.layout == 'note' %}
+    <link rel="stylesheet" href="{{ '/assets/css/notes.css' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/reader.js' | relative_url }}"></script>
+  {% elsif page.layout == 'course' %}
+    <script defer src="{{ '/assets/js/search.js' | relative_url }}"></script>
+  {% elsif page.layout == 'about' %}
+    <script src="{{ '/assets/js/legacy.js' | relative_url }}"></script>
+  {% endif %}
+</head>
+<body id="top"{% if page.layout == 'note' %} class="reading"{% endif %}>
+  <a class="skip" href="#main">Skip to content</a>
+  {% include masthead.html %}
+  {{ content }}
+  {% unless page.layout == 'about' %}
+  <footer class="wrap">
+    <a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <a class="back" href="#top">Back to top</a>
+  </footer>
+  {% endunless %}
+</body>
+</html>

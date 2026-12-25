@@ -1,0 +1,18 @@
+<nav class="pager" aria-label="Other weeks">
+  {% for note in notes %}
+    {% if note.url == page.url %}
+      {% unless forloop.first %}
+        {% assign prior = forloop.index0 | minus: 1 %}
+        <a href="{{ notes[prior].url | relative_url }}"><span>Previous</span>{{ notes[prior].title | escape }}</a>
+      {% else %}
+        <a href="{{ course.url | relative_url }}#weekly"><span>{{ page.course | escape }}</span>All weekly notes</a>
+      {% endunless %}
+      {% unless forloop.last %}
+        {% assign following = forloop.index %}
+        <a href="{{ notes[following].url | relative_url }}"><span>Next</span>{{ notes[following].title | escape }}</a>
+      {% else %}
+        <a href="{{ course.url | relative_url }}#weekly"><span>{{ page.course | escape }}</span>All weekly notes</a>
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+</nav>

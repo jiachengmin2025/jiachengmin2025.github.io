@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<main class="directory wrap" id="main">
+  <header class="course-head">
+    <a class="parent" href="{{ '/teaching/' | relative_url }}">Teaching</a>
+    <p class="term">{{ page.code | escape }}{% if page.semester %} <span>·</span> {{ page.semester | escape }}{% endif %}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="prose">{{ content }}</div>
+  {% assign notes = site.teaching | where: "layout", "note" | where: "course", page.code | sort: "path" %}
+  {% if notes.size > 0 %}{% include note-list.html %}{% endif %}
+</main>

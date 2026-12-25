@@ -1,0 +1,92 @@
+import katex from './lib/katex.js';
+
+const article = document.querySelector('.maths');
+const contents = document.querySelector('.contents');
+const navigation = contents.querySelector('nav');
+const headings = [...article.querySelectorAll('h2,h3')];
+
+// Create the table of contents from the note, so each heading is edited only once.
+for (const [i, heading] of headings.entries()) {
+  if (!heading.id) heading.id = 'section-' + (i + 1);
+  const link = document.createElement('a');
+  link.className = 'link-' + heading.localName;
+  link.href = '#' + encodeURIComponent(heading.id);
+  link.textContent = heading.textContent.replace(/\$([^$]+)\$/g, (_, tex) => {
+    const symbols = { '\\rho': 'ρ', '\\tau': 'τ', 'r_s': 'rₛ', '\\sigma^2': 'σ²', 'R^2': 'R²' };
+    return symbols[tex] || tex;
+  });
+  navigation.append(link);
+}
+if (!headings.length) contents.hidden = true;
+
+// Code spans keep LaTeX symbols intact during Markdown processing. Other code, including R, stays unchanged.
+for (const code of article.querySelectorAll('code')) {
+  const token = code.textContent.trim();
+  const block = token.startsWith('$$') && token.endsWith('$$');
+  if (!token.startsWith('$') || !token.endsWith('$') || token.length < 3) continue;
+  const tex = block ? token.slice(2, -2) : token.slice(1, -1);
+  const output = document.createElement('span');
+  try {
+    katex.render(tex, output, {
+      output: 'mathml', displayMode: block, strict: 'ignore', trust: false,
+      macros: { '\\bm': '\\boldsymbol', '\\mbox': '\\text' }
+    });
+    if (block) output.className = 'equation';
+    else {
+      const length = output.querySelector('math semantics').firstElementChild.textContent.length;
+      if (length >= 16 || output.querySelector('mtable')) output.className = 'inline-equation';
+    }
+    code.replaceWith(output);
+  } catch {
+    code.classList.add('render-error');
+    code.title = 'Check the LaTeX in this expression';
+  }
+}
+for (const table of article.querySelectorAll('table')) {
+  const frame = document.createElement('div');
+  frame.className = 'table-scroll';
+  table.replaceWith(frame);
+  frame.append(table);
+}
+
+const small = matchMedia('(max-width: 850px)');
+function adapt() { contents.open = !small.matches; }
+adapt();
+small.addEventListener('change', adapt);
+contents.addEventListener('click', event => {
+  if (small.matches && event.target.closest('a')) contents.open = false;
+});
+const links = [...navigation.querySelectorAll('a')];
+let current = -1;
+function mark() {
+  if (!links.length) return;
+  const active = headings.reduce((last, heading, i) => heading.getBoundingClientRect().top < 120 ? i : last, 0);
+  if (active === current) return;
+  current = active;
+  links.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  const box = contents.getBoundingClientRect();
+  const bounds = links[current].getBoundingClientRect();
+  if (!small.matches && contents.open && (bounds.bottom > box.bottom || bounds.top < box.top)) {
+    contents.scrollTop += bounds.top - box.top - 64;
+  }
+}
+function checkWidth() {
+  for (const el of article.querySelectorAll('.equation,.inline-equation,.table-scroll')) {
+    if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0;
+    else el.removeAttribute('tabindex');
+  }
+}
+addEventListener('scroll', mark, { passive: true });
+addEventListener('resize', checkWidth);
+document.fonts.ready.then(() => {
+  mark();
+  checkWidth();
+  if (location.hash) {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    if (target && article.contains(target)) target.scrollIntoView();
+  }
+});

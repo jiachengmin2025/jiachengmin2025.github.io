@@ -1,0 +1,18 @@
+<section aria-labelledby="weekly">
+  <div class="list-head">
+    <h2 id="weekly">Weekly notes</h2>
+    <div class="search" hidden>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6"/></svg>
+      <input id="search" type="search" placeholder="Search notes" aria-label="Search notes by week or topic" autocomplete="off">
+    </div>
+  </div>
+  <p id="results" role="status" hidden></p>
+  <ol class="note-list">
+    {% for note in notes %}
+      <li data-week="{{ note.weeks | join: ' ' }}" data-text="{{ note.content | strip_html | normalize_whitespace | escape }}">
+        <a class="week-link" href="{{ note.url | relative_url }}"><span class="week-title">{{ note.title | escape }}</span></a>
+      </li>
+    {% endfor %}
+  </ol>
+  <div id="no-results" hidden><button type="button">Show all weeks</button></div>
+</section>

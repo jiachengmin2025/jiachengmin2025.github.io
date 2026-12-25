@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<main id="main" class="wrap bibliography">
+  <header class="course-head"><h1>{{ page.title | escape }}</h1></header>
+  <div class="prose">{{ content }}</div>
+  {% for section in page.sections %}
+    {% assign papers = site.publications | where: "pubtype", section.pubtype | sort: "year" | reverse %}
+    {% if papers.size > 0 %}
+      <section aria-labelledby="{{ section.pubtype | slugify }}">
+        <h2 id="{{ section.pubtype | slugify }}">{{ section.title | escape }}</h2>
+        {% for paper in papers %}
+          {% include publication.html %}
+        {% endfor %}
+      </section>
+    {% endif %}
+  {% endfor %}
+</main>

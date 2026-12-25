@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<main class="wrap teaching-page" id="main">
+  <header class="course-head"><h1>{{ page.title | escape }}</h1></header>
+  <div class="prose">{{ content }}</div>
+  {% assign entries = site.teaching | sort: "order" %}
+  <ul class="materials">
+    {% for item in entries %}
+      {% unless item.layout == 'note' %}
+        <li>
+          <a href="{{ item.url | relative_url }}">
+            <span>{% if item.code %}{{ item.code | escape }} · {% endif %}{{ item.title | escape }}</span>
+            {% if item.semester %}<span class="term">{{ item.semester | escape }}</span>{% endif %}
+          </a>
+          {% if item.summary %}<p>{{ item.summary | escape }}</p>{% endif %}
+        </li>
+      {% endunless %}
+    {% endfor %}
+  </ul>
+</main>

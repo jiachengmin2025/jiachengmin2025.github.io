@@ -1,0 +1,30 @@
+title: Jiacheng Min
+url: https://jiachengmin2025.github.io
+baseurl: ""
+lang: en-AU
+timezone: Australia/Melbourne
+
+# GitHub Pages builds the three main pages and the two collections.
+include: ["_pages"]
+exclude: ["README.md", "Gemfile", "Gemfile.lock", "vendor"]
+collections:
+  publications:
+    output: false
+  teaching:
+    output: true
+    permalink: /teaching/:path/
+defaults:
+  - scope:
+      path: ""
+      type: teaching
+    values:
+      layout: material
+      nav: teaching
+      order: 100
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: null
+  math_engine: null

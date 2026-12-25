@@ -1,0 +1,10 @@
+main:
+  - title: About
+    key: about
+    url: /
+  - title: Research
+    key: research
+    url: /research/
+  - title: Teaching
+    key: teaching
+    url: /teaching/
