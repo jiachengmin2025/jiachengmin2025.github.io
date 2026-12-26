@@ -45,7 +45,7 @@ jobs:
               check(p.returncode == 0, 'Could not retrieve the unpublished build input')
               return p.stdout if binary else json.loads(p.stdout)
 
-          drafts = [r for r in api('/releases?per_page=100') if r['draft'] and r['tag_name']=='pages-input-private']
+          drafts = [r for r in api('/releases?per_page=100') if r['draft'] and r['name']=='Pages build input - keep as draft, do not publish']
           check(len(drafts)==1, 'Expected one unpublished website input')
           draft = drafts[0]
           revision = re.search(r'Revision: ([a-f0-9]{64})\s*$', draft['body'] or '')
@@ -94,6 +94,7 @@ jobs:
           destination: ./_site
       - name: Verify rendered site before deploying
         run: |
+          sudo chown "$(id -u):$(id -g)" _site/teaching/index.html
           python3 - <<'PY'
           from pathlib import Path
           import json, os, re
