@@ -36,6 +36,7 @@ footer{justify-content:flex-end}
 .mast{justify-content:flex-start;border-bottom:1px solid var(--line);padding:23px 0}
 .primary{gap:clamp(18px,3.5vw,34px);flex-wrap:wrap;color:var(--muted)}
 .primary a{white-space:nowrap}
+.primary a:first-child{font-weight:700}
 .primary a[aria-current]{color:var(--accent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
 .primary a:hover{text-underline-offset:7px}
 footer{color:var(--muted);font-size:.935rem}
