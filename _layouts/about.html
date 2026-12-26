@@ -3,7 +3,9 @@ layout: default
 ---
 <main id="main" class="wrap about-page">
   {% if page.photo and page.photo != empty %}
-    <img class="about-photo" src="{{ page.photo | relative_url | escape }}" alt="{{ site.title | escape }}">
+    <div class="about-photo">
+      <img src="{{ page.photo | relative_url | escape }}" alt="{{ site.title | escape }}">
+    </div>
   {% endif %}
   <div class="about-text">
     <h1>{{ site.title | escape }}</h1>

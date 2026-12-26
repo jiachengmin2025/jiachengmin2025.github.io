@@ -3,7 +3,7 @@ layout: about
 permalink: /
 nav: about
 # Leave unused fields empty. Use /images/filename.jpg for a photo and full URLs for profiles.
-photo:
+photo: /images/avatar.webp
 email: jiachengabel.min@unimelb.edu.au
 orcid: https://orcid.org/0009-0004-9900-1608
 linkedin: https://www.linkedin.com/in/jiacheng-min-a1516715a/
