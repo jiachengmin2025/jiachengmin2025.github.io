@@ -7,9 +7,14 @@ layout: default
   <header class="reader-head">
     <div class="crumb"><a href="{{ course.url | relative_url }}#weekly">All weekly notes</a></div>
     <h1>{% include week-title.html note=page %}</h1>
-    <div class="byline">
-      <p>{% if page.author %}{{ page.author | escape }}<span>{{ course.semester | escape }}</span>{% else %}{{ course.semester | escape }}{% endif %}</p>
-    </div>
+    {% if page.author or course.semester %}
+      <div class="byline">
+        <p>
+          {{ page.author | default: course.semester | escape }}
+          {% if page.author and course.semester %}<span>{{ course.semester | escape }}</span>{% endif %}
+        </p>
+      </div>
+    {% endif %}
   </header>
   <div class="reading-grid">
     <aside>
