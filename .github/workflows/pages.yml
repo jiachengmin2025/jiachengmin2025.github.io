@@ -73,12 +73,18 @@ jobs:
               # Keep the directory unchanged until the full first collection is ready.
               coursefile.unlink()
           expected = {f'_teaching/{course}/week-{w}.md' for course,nums in weeks.items() for w in nums.split()}
+          risk = any(p.startswith('_teaching/actl40002/') for p in pages)
+          if risk:
+              check(Path('_teaching/actl40002.md').is_file(), 'Missing Risk Theory course entry')
+              expected.update(f'_teaching/actl40002/unit-{n:02d}.md' for n in range(1,6))
           check(set(pages)==expected, 'Unexpected course manifest')
           figure = 'images/rejection-principle.png'
           outputs = {figure:base64.b64decode(data['figure'],validate=True)}
           check(outputs[figure].startswith(b'\x89PNG\r\n\x1a\n'), 'Invalid illustration')
           chart_names = 'opp-set eff-frontier1 eff-frontier2 eff-frontier3 risk-averse risk-seeking option'
           chart_paths = {'images/actl30006/'+n+'.png' for n in chart_names.split()} if new_course else set()
+          if risk:
+              chart_paths.update('images/actl40002/'+x+'.png' for x in 'esscher-transform compound-premiums ph-transform premium-properties'.split())
           charts = data.get('charts',{})
           check(set(charts) == chart_paths, 'Unexpected course diagrams')
           for path, encoded in charts.items():
@@ -88,7 +94,7 @@ jobs:
           print('Validated',len(charts),'course diagrams.')
           counts = {}
           for key, value in pages.items():
-              check(re.fullmatch(r'_teaching/actl(?:30004|30006|40004)/week-\d\d(?:-\d\d)?\.md',key), 'Invalid course path')
+              check(re.fullmatch(r'_teaching/actl(?:(?:30004|30006|40004)/week-\d\d(?:-\d\d)?|40002/unit-0[1-5])\.md',key), 'Invalid course path')
               check(value.startswith('---\nlayout: note\n') and '<div class="rendered-note"' in value
                     and not re.search(r'\\[a-zA-Z]+|<annotation|data-(?:latex|tex)|\$\$|<script|<iframe|\{\{|\{%',value,re.I), 'Unexpected source or markup')
               outputs[key] = value.encode()
@@ -177,11 +183,27 @@ jobs:
               if len(seen)!=7:
                   raise SystemExit('Incomplete course illustrations')
               print('Verified all 11 ACTL30006 author credits and 7 web-only illustrations.')
+          if 'teaching/actl40002/unit-01' in counts:
+              root = site/'teaching/actl40002'
+              menu = (root/'index.html').read_text()
+              if '/teaching/actl40002/' not in (site/'teaching/index.html').read_text() or 'Unit notes' not in menu:
+                  raise SystemExit('Missing Risk Theory course link or directory')
+              for unit in range(1,6):
+                  html = (root/f'unit-{unit:02d}/index.html').read_text()
+                  title = f'Unit {unit} Notes'
+                  diagrams = re.findall(r'<img[^>]* src="(/images/actl40002/[^"?]+\.png)"',html)
+                  wanted = ['/images/actl40002/'+x+'.png' for x in 'esscher-transform compound-premiums ph-transform premium-properties'.split()] if unit==2 else []
+                  if (title not in menu or f'<h1>{title}</h1>' not in html or 'All unit notes' not in html or
+                          'Jiacheng Min' not in html or diagrams != wanted or
+                          any(not (site/src.lstrip('/')).is_file() for src in diagrams) or
+                          re.search(r'\.pdf\b|\.tex\b|mailto:|@unimelb\.edu\.au',html,re.I)):
+                      raise SystemExit('Check Risk Theory unit '+str(unit))
+              print('Verified all five Risk Theory units and four diagrams.')
           if any(site.rglob('*.md')) or any(site.rglob('*.tex')) or any(site.rglob('*.gz')):
               raise SystemExit('Unexpected source or data archive in output')
           index = site/'teaching/index.html'
           index.write_text(index.read_text()+'\n<!-- pages-input:'+signature+' -->\n')
-          print('Verified website navigation,',len(counts),'weeks and',sum(counts.values()),'formulas.')
+          print('Verified website navigation,',len(counts),'notes and',sum(counts.values()),'formulas.')
           PY
       - name: Upload only the verified public website
         if: steps.collection.outputs.publish == 'true'
