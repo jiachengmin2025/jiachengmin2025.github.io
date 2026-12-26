@@ -112,7 +112,7 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding:22px 0 32px}
 .references{flex-wrap:wrap}
 body:has(.about-page:not([hidden])) footer{display:none}
 @media(max-width:680px){
- .about-page{flex-direction:column-reverse;gap:24px;padding-top:38px}
+ .about-page{flex-direction:column;gap:24px;padding-top:38px}
  .about-photo{width:min(44%,160px)}
  .affiliation{font-size:.97rem}
  .biography{margin-top:25px}
