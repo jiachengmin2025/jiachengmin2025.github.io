@@ -31,6 +31,13 @@ for (const code of article.querySelectorAll('code')) {
       output: 'mathml', displayMode: block, strict: 'ignore', trust: false,
       macros: { '\\bm': '\\boldsymbol', '\\mbox': '\\text' }
     });
+    // KaTeX uses the divides sign (U+2223) for \left| and \right|. Use a stretchable bar for fences only.
+    for (const fence of output.querySelectorAll('mo[fence="true"]:not([stretchy="false"])')) {
+      if (fence.textContent !== '∣') continue;
+      fence.textContent = '|';
+      fence.setAttribute('stretchy', 'true');
+      fence.setAttribute('symmetric', 'true');
+    }
     if (block) output.className = 'equation';
     else {
       const length = output.querySelector('math semantics').firstElementChild.textContent.length;
