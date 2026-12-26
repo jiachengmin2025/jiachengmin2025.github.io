@@ -61,7 +61,10 @@ footer{color:var(--muted);font-size:.935rem}
 .bibliography h2{padding-bottom:12px;border-bottom:1px solid var(--rule)}
 .citation{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:22px;padding:20px 0 4px}
 .year{color:var(--muted);font-size:.95rem;line-height:1.7}
-.citation h3{line-height:1.4;color:var(--accent);max-width:710px;margin-bottom:8px}
+.citation h3{line-height:1.4;color:var(--accent);margin-bottom:8px}
+@media(min-width:48em){
+ .citation h3{font-size:.9rem;letter-spacing:-.01em}
+}
 .citation p{margin-top:3px}
 .citation p+p{color:var(--muted)}
 .citation .references{display:flex;gap:21px;margin-top:10px}
