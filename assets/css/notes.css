@@ -1,12 +1,11 @@
 @font-face{font-family:XITS;src:url(../fonts/XITSMath-Regular.otf) format("opentype");font-display:swap}
 .byline,.crumb,.contents summary,.pager,.contents nav{display:flex;align-items:center}
 .byline,.pager{justify-content:space-between;gap:24px}
-.reader-head h1{letter-spacing:-.035em}
 .all{font-size:.96rem}
 .crumb,.byline p span{font-size:.95rem;color:var(--muted)}
 .crumb{gap:13px}.crumb span{opacity:.6}.crumb a{color:var(--accent);font-weight:500}
 .reader-head{padding:44px 0 26px;border-bottom:1px solid var(--line)}
-.reader-head h1{font-size:clamp(2.4rem,4.1vw,3.5rem);max-width:990px;margin:20px 0}
+.reader-head h1{max-width:990px;margin:20px 0}
 .byline p span:before{content:"·";margin-inline:12px}
 .reading-grid{display:grid;grid-template-columns:minmax(210px,23%) minmax(0,1fr);gap:clamp(24px,4.5vw,68px);padding-top:40px}
 aside,.chapter{min-width:0}
@@ -20,10 +19,10 @@ aside,.chapter{min-width:0}
 .contents nav a.link-h3{font-size:.885rem;padding-left:25px;color:var(--muted)}
 .contents nav a[aria-current]{color:var(--accent);background:var(--soft);box-shadow:inset 2px 0 var(--accent)}
 .chapter{max-width:840px}
-.maths{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.65;color:var(--text);overflow-wrap:break-word}
-.maths h2{font-size:2.05rem;letter-spacing:-.028em;line-height:1.12;margin:1.85em 0 .8em;border-top:1px solid var(--line);padding-top:1.2em}
+.maths{color:var(--text);overflow-wrap:break-word}
+.maths h2{margin:1.85em 0 .8em;border-top:1px solid var(--line);padding-top:1.2em}
 .maths h2:first-child{border:0;margin-top:0;padding-top:0}
-.maths h3{font-size:1.56rem;font-weight:500;line-height:1.2;color:var(--accent);margin:1.6em 0 .85em;letter-spacing:-.018em}
+.maths h3{color:var(--accent);margin:1.6em 0 .85em}
 .maths li{padding-left:.16em;min-width:0;margin:.54em 0}
 .maths li::marker{color:var(--accent)}
 .maths ul,.maths ol{padding-inline-start:1.25em;margin-bottom:.95em}
@@ -53,12 +52,9 @@ th{background:var(--soft);font:500 1rem var(--sans);text-align:left}
 }
 @media(max-width:700px){
  .reader-head{padding-top:26px;padding-bottom:18px}
- .reader-head h1{font-size:2.23rem;margin:16px 0}
+ .reader-head h1{margin:16px 0}
  .crumb{font-size:.89rem;gap:9px}
  .byline p span{display:block}.byline p span:before{display:none}
- .maths{font-size:1.05rem}
- .maths h2{font-size:1.78rem}
- .maths h3{font-size:1.48rem}
  .maths ul,.maths ol{padding-inline-start:1.05em}
  .maths li{padding-left:0}
  .maths .equation{margin:.5rem 0;padding:.7rem .12rem}
