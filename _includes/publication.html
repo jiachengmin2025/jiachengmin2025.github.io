@@ -1,14 +1,17 @@
+{% assign preprint = nil %}
+{% if paper.pubtype == 'workingpaper' %}{% assign preprint = paper.preprint %}{% endif %}
+{% assign title_link = paper.link | default: preprint %}
 <article class="citation">
   <span class="year">{{ paper.year }}</span>
   <div>
-    <h3>{% if paper.link %}<a href="{{ paper.link | escape }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+    <h3>{% if title_link %}<a href="{{ title_link | escape }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
     <p>{{ paper.authors | escape }}</p>
     {% if paper.journal or paper.details %}
       <p>{% if paper.journal %}<cite>{{ paper.journal | escape }}</cite>{% if paper.details %}, {% endif %}{% endif %}{{ paper.details | escape }}</p>
     {% endif %}
-    {% if paper.preprint or paper.github %}
+    {% if preprint or paper.github %}
       <p class="references">
-        {% if paper.preprint %}<a href="{{ paper.preprint | escape }}">Preprint</a>{% endif %}
+        {% if preprint %}<a href="{{ preprint | escape }}">Preprint</a>{% endif %}
         {% if paper.github %}<a href="{{ paper.github | escape }}">Code and data</a>{% endif %}
       </p>
     {% endif %}
