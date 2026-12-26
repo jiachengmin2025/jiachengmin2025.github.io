@@ -98,15 +98,16 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding:22px 0 32px}
 .about-profile{flex:none;width:24%}
 .about-photo{aspect-ratio:1;overflow:hidden;border-radius:50%;border:1px solid var(--line)}
 .about-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.about-photo+.about-contact{margin-top:1rem}
-.about-contact{display:flex;flex-direction:column;align-items:flex-start;font-size:.9rem;font-style:normal}
+.about-profile h1{font-size:1.08rem;line-height:1.25}
+.about-photo+h1{margin-top:.8rem}
+.about-contact{margin-top:.45rem;display:flex;flex-direction:column;align-items:flex-start;font-size:.9rem;font-style:normal}
 .about-contact a{display:flex;align-items:center;gap:.55rem;min-height:2.1rem;max-width:100%;overflow-wrap:anywhere}
 .about-contact svg{flex:none;width:1rem;height:1rem}
 @media(pointer:coarse){
  .about-contact a{min-height:44px}
 }
 .affiliation{color:var(--muted);font-size:1.02rem;line-height:1.55;margin-top:12px}
-.biography{max-width:690px;margin-top:34px}
+.biography{max-width:690px}
 .biography p{text-wrap:pretty}
 .biography p+p{margin-top:1.1em}
 .biography a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--underline);text-underline-offset:4px}
@@ -118,7 +119,6 @@ body:has(.about-page:not([hidden])) footer{display:none}
  .about-page{flex-direction:column;gap:24px;padding-top:38px}
  .about-profile{width:min(44%,160px)}
  .affiliation{font-size:.97rem}
- .biography{margin-top:25px}
 }
 
 /* The teaching index accepts course listings and independent resources. */

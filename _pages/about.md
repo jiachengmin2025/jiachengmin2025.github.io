@@ -10,4 +10,6 @@ linkedin: https://www.linkedin.com/in/jiacheng-min-a1516715a/
 github: https://github.com/jiachengmin2025
 ---
 
-I am a third-year PhD student, supervised by Han Li and Shuanming Li, in the Centre for Actuarial Studies at the University of Melbourne. My research focuses on mortality modelling under climate change and the pricing of climate-related longevity risk.
+Jiacheng Min (闵佳成) is a Ph.D. student in actuarial science at the University of Melbourne, where he is supervised by Han Li and Shuanming Li.
+
+His research focuses on mortality modelling under climate change and the pricing of climate-related longevity risk.
