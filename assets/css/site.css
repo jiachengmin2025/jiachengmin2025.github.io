@@ -31,10 +31,11 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .wrap{width:min(89%,920px);margin-inline:auto}
 .reading .wrap{max-width:1110px;width:89%}
 .mast,.primary,footer,.list-head,.search,.week-link{display:flex;align-items:center}
-.mast,footer{justify-content:flex-end}
+footer{justify-content:flex-end}
 .list-head{justify-content:space-between;gap:16px}
-.mast{border-bottom:1px solid var(--line);padding:23px 0}
-.primary{gap:clamp(18px,3.5vw,34px);color:var(--muted)}
+.mast{justify-content:flex-start;border-bottom:1px solid var(--line);padding:23px 0}
+.primary{gap:clamp(18px,3.5vw,34px);flex-wrap:wrap;color:var(--muted)}
+.primary a{white-space:nowrap}
 .primary a[aria-current]{color:var(--accent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
 .primary a:hover{text-underline-offset:7px}
 footer{color:var(--muted);font-size:.935rem}
@@ -87,7 +88,7 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding:22px 0 32px}
  footer{margin-top:34px}
 }
 @media(max-width:410px){
- .primary{gap:24px}
+ .primary{gap:clamp(12px,calc(20vw - 52px),24px)}
 }
 @media(max-width:360px){
  .list-head .search{width:100%}
