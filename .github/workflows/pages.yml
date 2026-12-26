@@ -61,13 +61,34 @@ jobs:
           check(len(content)<=12000000, 'Snapshot too large')
           data = json.loads(content)
           pages = data['notes']
-          check(len(pages)==20, 'Unexpected course manifest')
+          # Accept either the complete previous site or the complete new selection, never part of a course.
+          weeks = {'actl30004':'02 03 04 05 06-07 08 09 10 11 12',
+                   'actl40004':'01 02 03 04 05-06 06 07 08 10 11'}
+          new_course = any(p.startswith('_teaching/actl30006/') for p in pages)
+          coursefile = Path('_teaching/actl30006.md')
+          if new_course:
+              weeks['actl30006'] = '02 03 04 05 06 07 08 09 10 11 12'
+              check(coursefile.is_file(), 'Add the ACTL30006 course entry before deployment')
+          elif coursefile.is_file():
+              # Keep the directory unchanged until the full first collection is ready.
+              coursefile.unlink()
+          expected = {f'_teaching/{course}/week-{w}.md' for course,nums in weeks.items() for w in nums.split()}
+          check(set(pages)==expected, 'Unexpected course manifest')
           figure = 'images/rejection-principle.png'
           outputs = {figure:base64.b64decode(data['figure'],validate=True)}
           check(outputs[figure].startswith(b'\x89PNG\r\n\x1a\n'), 'Invalid illustration')
+          chart_names = 'opp-set eff-frontier1 eff-frontier2 eff-frontier3 risk-averse risk-seeking option'
+          chart_paths = {'images/actl30006/'+n+'.png' for n in chart_names.split()} if new_course else set()
+          charts = data.get('charts',{})
+          check(set(charts) == chart_paths, 'Unexpected course diagrams')
+          for path, encoded in charts.items():
+              image = base64.b64decode(encoded,validate=True)
+              check(300<len(image)<3000000 and image.startswith(b'\x89PNG\r\n\x1a\n') and image.endswith(b'IEND\xaeB\x60\x82'), 'Invalid diagram')
+              outputs[path] = image
+          print('Validated',len(charts),'course diagrams.')
           counts = {}
           for key, value in pages.items():
-              check(re.fullmatch(r'_teaching/actl(?:30004|40004)/week-\d\d(?:-\d\d)?\.md',key), 'Invalid course path')
+              check(re.fullmatch(r'_teaching/actl(?:30004|30006|40004)/week-\d\d(?:-\d\d)?\.md',key), 'Invalid course path')
               check(value.startswith('---\nlayout: note\n') and '<div class="rendered-note"' in value
                     and not re.search(r'\\[a-zA-Z]+|<annotation|data-(?:latex|tex)|\$\$|<script|<iframe|\{\{|\{%',value,re.I), 'Unexpected source or markup')
               outputs[key] = value.encode()
@@ -137,6 +158,25 @@ jobs:
               if ('/'+path+'/' not in menu or not n or page.count('<math ')!=n or
                       re.search(r'<annotation|application/x-tex|data-latex|<merror|\\(?:frac|mathbb|begin)\b',page,re.I)):
                   raise SystemExit('Check the weekly collection and formula counts')
+          if 'teaching/actl30006/week-02' in counts:
+              root = site/'teaching/actl30006'
+              if '/teaching/actl30006/' not in (site/'teaching/index.html').read_text():
+                  raise SystemExit('Missing course link')
+              drawings = {2:1,3:3,6:2,11:1}
+              seen = set()
+              for w in range(2,13):
+                  html = (root/f'week-{w:02d}/index.html').read_text()
+                  figures = re.findall(r'<img[^>]* src="(/images/actl30006/[^"?]+\.png)"',html)
+                  if (len(figures)!=drawings.get(w,0) or 'Amy Miao, Abel Min' not in html or
+                          re.search(r'\.pdf\b|\.tex\b|Assignment Feedbacks|introduction_Abel|@unimelb\.edu\.au',html,re.I)):
+                      raise SystemExit('Check byline, diagrams or private content for week '+str(w))
+                  for src in figures:
+                      if not (site/src.lstrip('/')).is_file():
+                          raise SystemExit('Missing illustration')
+                      seen.add(src)
+              if len(seen)!=7:
+                  raise SystemExit('Incomplete course illustrations')
+              print('Verified all 11 ACTL30006 author credits and 7 web-only illustrations.')
           if any(site.rglob('*.md')) or any(site.rglob('*.tex')) or any(site.rglob('*.gz')):
               raise SystemExit('Unexpected source or data archive in output')
           index = site/'teaching/index.html'
