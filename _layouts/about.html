@@ -9,6 +9,9 @@ layout: default
       </div>
     {% endif %}
     <h1>{{ site.title | escape }}</h1>
+    {% if page.affiliation and page.affiliation != empty %}
+      <p class="affiliation">{{ page.affiliation | escape }}</p>
+    {% endif %}
     {% if page.email or page.linkedin or page.orcid or page.github or page.scholar %}
       <address class="about-contact">
         <!-- Envelope, LinkedIn and GitHub adapted from Font Awesome Free by Fonticons, Inc.
