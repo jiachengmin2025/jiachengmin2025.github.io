@@ -8,6 +8,8 @@
   <title>{% if page.layout == 'note' %}{% include week-title.html note=page %} | {{ course.display_code | default: page.course | escape }} | {% elsif page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
   {% if page.layout == 'about' %}<meta name="description" content="{{ page.content | strip_html | strip_newlines | strip | escape }}">{% endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% assign site_logo = 'https://avatars.githubusercontent.com/u/190044483?v=4&size=64' %}
+  <link rel="icon" href="{{ site_logo | escape }}" sizes="64x64" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if page.layout == 'note' %}
     <link rel="stylesheet" href="{{ '/assets/css/notes.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -18,7 +20,7 @@
 </head>
 <body id="top"{% if page.layout == 'note' %} class="reading"{% endif %}>
   <a class="skip" href="#main">Skip to content</a>
-  {% include masthead.html %}
+  {% include masthead.html logo=site_logo %}
   {{ content }}
   {% unless page.layout == 'about' %}
   <footer class="wrap">
@@ -27,4 +29,3 @@
   {% endunless %}
 </body>
 </html>
-
