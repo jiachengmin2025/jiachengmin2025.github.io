@@ -19,6 +19,10 @@ for (const [i, heading] of headings.entries()) {
 }
 if (!headings.length) contents.hidden = true;
 
+// Some browsers ignore MathML's double-struck variant. XITS includes the Unicode glyphs.
+const bbKeys = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+const bbGlyphs = [...'𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡'];
+
 // Code spans keep LaTeX symbols intact during Markdown processing. Other code, including R, stays unchanged.
 for (const code of article.querySelectorAll('code')) {
   const token = code.textContent.trim();
@@ -31,6 +35,11 @@ for (const code of article.querySelectorAll('code')) {
       output: 'mathml', displayMode: block, strict: 'ignore', trust: false,
       macros: { '\\bm': '\\boldsymbol', '\\mbox': '\\text' }
     });
+    for (const symbol of output.querySelectorAll('mi[mathvariant="double-struck"], mn[mathvariant="double-struck"]')) {
+      if (!/^[A-Za-z0-9]+$/.test(symbol.textContent)) continue;
+      symbol.textContent = Array.from(symbol.textContent, c => bbGlyphs[bbKeys.indexOf(c)]).join('');
+      symbol.setAttribute('mathvariant', 'normal');
+    }
     // KaTeX uses the divides sign (U+2223) for \left| and \right|. Use a stretchable bar for fences only.
     for (const fence of output.querySelectorAll('mo[fence="true"]:not([stretchy="false"])')) {
       if (fence.textContent !== '∣') continue;
