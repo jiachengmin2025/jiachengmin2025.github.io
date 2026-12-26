@@ -36,7 +36,8 @@ footer{justify-content:flex-end}
 .mast{justify-content:flex-start;border-bottom:1px solid var(--line);padding:23px 0}
 .primary{gap:clamp(18px,3.5vw,34px);flex-wrap:wrap;color:var(--muted)}
 .primary a{white-space:nowrap}
-.primary a:first-child{font-weight:700}
+.primary a:first-child{display:inline-flex;align-items:center;gap:.45rem;font-weight:700}
+.primary .site-logo{flex:none;border-radius:50%;object-fit:cover}
 .primary a[aria-current]{color:var(--accent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
 .primary a:hover{text-underline-offset:7px}
 footer{color:var(--muted);font-size:.935rem}
@@ -89,7 +90,9 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding:22px 0 32px}
  footer{margin-top:34px}
 }
 @media(max-width:410px){
- .primary{gap:clamp(12px,calc(20vw - 52px),24px)}
+ .primary{gap:clamp(10px,calc(20vw - 54px),22px);font-size:clamp(.875rem,4.35vw,1rem)}
+ .primary a:first-child{gap:6px}
+ .primary .site-logo{width:26px;height:26px}
 }
 @media(max-width:360px){
  .list-head .search{width:100%}
