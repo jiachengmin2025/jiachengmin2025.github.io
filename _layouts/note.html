@@ -5,7 +5,7 @@ layout: default
 {% assign notes = site.teaching | where: "layout", "note" | where: "course", page.course | sort: "path" %}
 <main class="wrap reader" id="main">
   <header class="reader-head">
-    <div class="crumb"><a href="{{ course.url | relative_url }}#weekly">All weekly notes</a></div>
+    <div class="crumb"><a href="{{ course.url | relative_url }}#weekly">All {{ course.notes_heading | default: "Weekly notes" | downcase | escape }}</a></div>
     <h1>{% include week-title.html note=page %}</h1>
     {% if page.author or course.semester %}
       <div class="byline">
@@ -21,7 +21,7 @@ layout: default
       <details class="contents" open>
         <summary>On this page</summary>
         <nav aria-label="On this page"></nav>
-        <a class="all" href="{{ course.url | relative_url }}#weekly">All weekly notes</a>
+        <a class="all" href="{{ course.url | relative_url }}#weekly">All {{ course.notes_heading | default: "Weekly notes" | downcase | escape }}</a>
       </details>
     </aside>
     <div class="chapter">
