@@ -1,7 +1,12 @@
 <header class="mast wrap">
   <nav class="primary" aria-label="Main">
     {% for item in site.data.navigation.main %}
-      <a href="{{ item.url | relative_url }}"{% if page.nav == item.key %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+      <a href="{{ item.url | relative_url }}"{% if page.nav == item.key %} aria-current="page"{% endif %}>
+        {% if item.key == 'about' and include.logo %}
+          <img class="site-logo" src="{{ include.logo | escape }}" width="32" height="32" alt="" referrerpolicy="no-referrer">
+        {% endif %}
+        {{ item.title | escape }}
+      </a>
     {% endfor %}
   </nav>
 </header>
