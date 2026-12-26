@@ -82,6 +82,29 @@ jobs:
                   path.unlink()
               path.parent.mkdir(parents=True,exist_ok=True)
               path.write_bytes(body)
+          # Only the private repository maintains the thumbnail. Supply it at build time.
+          avatar = base64.b64decode(data['avatar'],validate=True)
+          check(25<=len(avatar)<=900000 and avatar[:4]==b'RIFF' and avatar[8:12]==b'WEBP' and
+                int.from_bytes(avatar[4:8],'little')+8 == len(avatar) and
+                int.from_bytes(avatar[16:20],'little')+20+(avatar[16]&1) == len(avatar),
+                'Expected a web portrait without metadata')
+          if avatar[12:16]==b'VP8L' and avatar[20]==0x2f:
+              dims = int.from_bytes(avatar[21:25],'little')
+              shape = ((dims&16383)+1,((dims>>14)&16383)+1)
+          elif avatar[12:16]==b'VP8 ' and avatar[23:26]==b'\x9d\x01\x2a':
+              shape = tuple(int.from_bytes(avatar[i:i+2],'little')&16383 for i in (26,28))
+          else:
+              raise SystemExit('Unsupported profile image')
+          check(shape==(480,480), 'Invalid portrait dimensions')
+          portrait = Path('images/avatar.webp')
+          check(portrait.resolve()==Path.cwd()/portrait and not Path('images/Jiacheng_Min.webp').exists(),
+                'Unexpected image path or original photo')
+          if portrait.exists():
+              check(portrait.read_bytes()==avatar, 'Unexpected local copy of the portrait')
+              print('Private thumbnail matches the previous public thumbnail byte for byte.')
+          else:
+              print('Restoring the private 480x480 thumbnail in the runner only.')
+          portrait.write_bytes(avatar)
           Path(os.environ['RUNNER_TEMP'],'verify.json').write_text(json.dumps([signature,counts]))
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:
               print('publish='+('false' if tracked else 'true'),file=out)
@@ -103,6 +126,10 @@ jobs:
           for name in ['index.html','research/index.html','teaching/index.html','images/rejection-principle.png','assets/css/site.css','assets/js/reader.js']:
               if not (site/name).is_file():
                   raise SystemExit('Missing website asset: '+name)
+          if ((site/'images/avatar.webp').read_bytes()!=Path('images/avatar.webp').read_bytes() or
+              '/images/avatar.webp' not in (site/'index.html').read_text() or
+              (site/'images/Jiacheng_Min.webp').exists()):
+              raise SystemExit('Portrait did not render as expected')
           for path,n in counts.items():
               course = path.rsplit('/',1)[0]
               menu = (site/course/'index.html').read_text()
