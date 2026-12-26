@@ -4,7 +4,7 @@ layout: default
 <main class="directory wrap" id="main">
   <header class="course-head">
     <a class="parent" href="{{ '/teaching/' | relative_url }}">Teaching</a>
-    <p class="term">{{ page.code | escape }}{% if page.semester %} <span>·</span> {{ page.semester | escape }}{% endif %}</p>
+    <p class="term">{{ page.display_code | default: page.code | escape }}{% if page.semester %} <span>·</span> {{ page.semester | escape }}{% endif %}</p>
     <h1>{{ page.title | escape }}</h1>
   </header>
   <div class="prose">{{ content }}</div>

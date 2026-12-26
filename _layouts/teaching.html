@@ -10,7 +10,7 @@ layout: default
       {% unless item.layout == 'note' %}
         <li>
           <a href="{{ item.url | relative_url }}">
-            <span>{% if item.code %}{{ item.code | escape }} · {% endif %}{{ item.title | escape }}</span>
+            <span>{% if item.code %}{{ item.display_code | default: item.code | escape }} · {% endif %}{{ item.title | escape }}</span>
             {% if item.semester %}<span class="term">{{ item.semester | escape }}</span>{% endif %}
           </a>
           {% if item.summary %}<p>{{ item.summary | escape }}</p>{% endif %}

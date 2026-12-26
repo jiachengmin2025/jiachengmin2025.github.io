@@ -6,14 +6,14 @@
         {% assign neighbour = notes[prior] %}
         <a href="{{ neighbour.url | relative_url }}"><span>Previous</span>{% include week-title.html note=neighbour %}</a>
       {% else %}
-        <a href="{{ course.url | relative_url }}#weekly"><span>{{ page.course | escape }}</span>All weekly notes</a>
+        <a href="{{ course.url | relative_url }}#weekly"><span>{{ course.display_code | default: page.course | escape }}</span>All weekly notes</a>
       {% endunless %}
       {% unless forloop.last %}
         {% assign following = forloop.index %}
         {% assign neighbour = notes[following] %}
         <a href="{{ neighbour.url | relative_url }}"><span>Next</span>{% include week-title.html note=neighbour %}</a>
       {% else %}
-        <a href="{{ course.url | relative_url }}#weekly"><span>{{ page.course | escape }}</span>All weekly notes</a>
+        <a href="{{ course.url | relative_url }}#weekly"><span>{{ course.display_code | default: page.course | escape }}</span>All weekly notes</a>
       {% endunless %}
     {% endif %}
   {% endfor %}
