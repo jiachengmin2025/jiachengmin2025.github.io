@@ -2,6 +2,7 @@
 <html lang="{{ site.lang }}">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.layout == 'note' %}{% include week-title.html note=page %} | {{ page.course | escape }} | {% elsif page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
   {% if page.layout == 'about' %}<meta name="description" content="{{ page.content | strip_html | strip_newlines | strip | escape }}">{% endif %}
