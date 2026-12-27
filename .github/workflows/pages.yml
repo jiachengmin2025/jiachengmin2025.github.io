@@ -171,6 +171,7 @@ jobs:
               print('Private thumbnail matches the previous public thumbnail byte for byte.')
           else:
               print('Restoring the private 480x480 thumbnail in the runner only.')
+          portrait.parent.mkdir(parents=True,exist_ok=True)
           portrait.write_bytes(avatar)
           Path(os.environ['RUNNER_TEMP'],'verify.json').write_text(json.dumps([signature,counts,vector]))
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:
