@@ -61,7 +61,7 @@ if (documentPages) {
   }
   if (!headings.length) contents.hidden = true;
 
-  // Some browsers ignore MathML's double-struck variant. XITS includes the Unicode glyphs.
+  // Use Unicode glyphs when a browser ignores the double-struck variant.
   const bbKeys = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
   const bbGlyphs = [...'𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡'];
 
@@ -131,6 +131,26 @@ if (documentPages) {
       contents.scrollTop += bounds.top - box.top - 64;
     }
   }
+  // A wide accent must span the whole base, unlike a single-letter hat.
+  // Prefer the font's native horizontal variants. Some browsers draw the
+  // same small caret for both forms even with stretchy="true".
+  function fitWideHats() {
+    for (const hat of article.querySelectorAll('mover[accent="true"] > mo[stretchy="true"]:last-child')) {
+      if (hat.textContent !== '^') continue;
+      const base = hat.parentElement.firstElementChild;
+      const width = base.getBoundingClientRect().width;
+      const natural = hat.getBoundingClientRect().width;
+      if (!natural || width <= natural * 1.2) continue;
+      // U+0302 is the combining circumflex used by OpenType math fonts.
+      hat.textContent = '\u0302';
+      const stretched = hat.getBoundingClientRect().width;
+      if (stretched >= width * 0.84 && stretched <= width * 1.22) continue;
+      hat.textContent = '^';
+      const scale = width / natural;
+      hat.style.transformOrigin = 'center bottom';
+      hat.style.transform = 'translateY(-0.04em) scale(' + scale + ', ' + Math.min(1.65, Math.sqrt(scale)) + ')';
+    }
+  }
   function checkWidth() {
     for (const el of article.querySelectorAll('.equation,.inline-equation,.table-scroll')) {
       if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0;
@@ -140,6 +160,7 @@ if (documentPages) {
   addEventListener('scroll', mark, { passive: true });
   addEventListener('resize', checkWidth);
   document.fonts.ready.then(() => {
+    fitWideHats();
     mark();
     checkWidth();
     if (location.hash) {
