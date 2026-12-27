@@ -16,17 +16,43 @@ layout: default
       </div>
     {% endif %}
   </header>
-  <div class="reading-grid">
-    <aside>
-      <details class="contents" open>
-        <summary>On this page</summary>
-        <nav aria-label="On this page"></nav>
-        <a class="all" href="{{ course.url | relative_url }}#weekly">All {{ course.notes_heading | default: "Weekly notes" | downcase | escape }}</a>
-      </details>
-    </aside>
-    <div class="chapter">
-      <article class="maths">{{ content }}</article>
-      {% include pager.html %}
+  {% if page.sheet_count %}
+    <div class="sheet-tools" role="group" aria-label="Document controls" hidden>
+      <label>Page
+        <select aria-label="Go to page">
+          {% for n in (1..page.sheet_count) %}<option value="{{ n }}">{{ n }}</option>{% endfor %}
+        </select>
+        of {{ page.sheet_count }}
+      </label>
+      <div class="zoom-controls">
+        <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+        <button type="button" data-zoom="fit" aria-label="Fit to width" title="Fit to width">Fit width</button>
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      </div>
     </div>
-  </div>
+    <article class="sheets" tabindex="0" aria-label="Lecture notes">
+      {% for n in (1..page.sheet_count) %}
+        <figure id="page-{{ n }}" class="sheet">
+          <img src="{{ page.sheet_dir | relative_url }}/{{ n }}.svg" width="595" height="842"
+               alt="{{ page.course | escape }} — {% include week-title.html note=page %}, page {{ n }} of {{ page.sheet_count }}"
+               {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+        </figure>
+      {% endfor %}
+    </article>
+    {% include pager.html %}
+  {% else %}
+    <div class="reading-grid">
+      <aside>
+        <details class="contents" open>
+          <summary>On this page</summary>
+          <nav aria-label="On this page"></nav>
+          <a class="all" href="{{ course.url | relative_url }}#weekly">All {{ course.notes_heading | default: "Weekly notes" | downcase | escape }}</a>
+        </details>
+      </aside>
+      <div class="chapter">
+        <article class="maths">{{ content }}</article>
+        {% include pager.html %}
+      </div>
+    </div>
+  {% endif %}
 </main>
