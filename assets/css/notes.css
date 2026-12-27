@@ -19,7 +19,12 @@ aside,.chapter{min-width:0}
 .contents nav a.link-h3{font-size:.885rem;padding-left:25px;color:var(--muted)}
 .contents nav a[aria-current]{color:var(--accent);background:var(--soft);box-shadow:inset 2px 0 var(--accent)}
 .chapter{max-width:840px}
-.maths{color:var(--text);overflow-wrap:break-word}
+@font-face{font-family:"Latin Modern Roman";src:url(../fonts/latin-modern/lmroman10-regular.otf) format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Latin Modern Roman";src:url(../fonts/latin-modern/lmroman10-italic.otf) format("opentype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Latin Modern Roman";src:url(../fonts/latin-modern/lmroman10-bold.otf) format("opentype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Latin Modern Roman";src:url(../fonts/latin-modern/lmroman10-bolditalic.otf) format("opentype");font-weight:700;font-style:italic;font-display:swap}
+.maths{color:var(--text);overflow-wrap:break-word;font-family:"Latin Modern Roman",Georgia,serif;line-height:1.58}
+.maths :is(h2,h3,h4,strong,b){font-family:inherit;font-weight:700}
 .maths h2{margin:1.85em 0 .8em;border-top:1px solid var(--line);padding-top:1.2em}
 .maths h2:first-child{border:0;margin-top:0;padding-top:0}
 .maths h3{color:var(--accent);margin:1.6em 0 .85em}
