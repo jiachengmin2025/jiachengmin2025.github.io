@@ -1,4 +1,4 @@
-@font-face{font-family:XITS;src:url(../fonts/XITSMath-Regular.otf) format("opentype");font-display:swap}
+@font-face{font-family:"Latin Modern Math";src:url(../fonts/latin-modern/latinmodern-math.otf) format("opentype");font-style:normal;font-weight:400;font-display:swap}
 .byline,.crumb,.contents summary,.pager,.contents nav{display:flex;align-items:center}
 .byline,.pager{justify-content:space-between;gap:24px}
 .all{font-size:.96rem}
@@ -34,7 +34,7 @@ aside,.chapter{min-width:0}
 .maths p{margin-block:.65em}
 .maths code{font-size:.87em;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent);background:var(--soft);padding:.1em .2em;border-radius:3px;white-space:pre-wrap;overflow-wrap:anywhere}
 .maths figure{margin:24px auto}.maths figure img{max-width:100%;height:auto}
-.maths math{font-family:XITS,math;font-size:1.09em;line-height:normal}
+.maths math{font-family:"Latin Modern Math",math;font-size:1.09em;line-height:normal}
 .maths math annotation{display:none}
 .equation,.table-scroll,.inline-equation{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--underline) var(--soft)}
 .equation{display:block;min-width:0;padding:.68rem .2rem;margin:.5em 0}
@@ -79,7 +79,7 @@ th{background:var(--soft);font:500 1rem var(--sans);text-align:left}
 .maths .equation .katex,.maths .equation .katex-mathml,.maths .equation .katex-display{display:block;width:max-content;min-width:100%}
 .maths .render-error{white-space:pre-wrap;overflow-wrap:anywhere}
 .maths a{color:var(--accent);text-decoration:underline}
-.contents math{font-family:XITS,math;font-size:1em}
+.contents math{font-family:"Latin Modern Math",math;font-size:1em}
 .contents annotation{display:none}
 
 /* Full LaTeX pages share a single horizontal scroll position while zoomed. */
