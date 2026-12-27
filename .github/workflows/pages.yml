@@ -178,7 +178,7 @@ jobs:
               print('publish='+('false' if tracked else 'true'),file=out)
           print('Verified',len(pages),'pages.', 'Preview only.' if tracked else 'No weekly pages tracked in Git.')
           PY
-      - name: Bundle the Latin Modern Roman faces for course notes
+      - name: Bundle Latin Modern Roman and Math for course notes
         run: |
           set -euo pipefail
           dest="$GITHUB_WORKSPACE/assets/fonts/latin-modern"
@@ -196,6 +196,9 @@ jobs:
             test -s "$source"
             install -m 644 "$source" "$dest/$file"
           done
+          mathfont=$(find package/usr/share -type f -iname 'latinmodern-math.otf' -print -quit)
+          test -s "$mathfont"
+          install -m 644 "$mathfont" "$dest/latinmodern-math.otf"
           install -m 644 package/usr/share/doc/fonts-lmodern/copyright "$dest/COPYRIGHT.txt"
           find package/usr/share/doc -type f -iname '*license*' -exec cp -t "$dest" {} +
       - name: Build with the GitHub Pages version of Jekyll
@@ -214,7 +217,11 @@ jobs:
               font = Path('assets/fonts/latin-modern')/f'lmroman10-{face}.otf'
               if not (site/font).read_bytes().startswith(b'OTTO') or (site/font).read_bytes()!=font.read_bytes():
                   raise SystemExit('Missing or invalid Latin Modern font')
-          print('Verified Latin Modern Roman in all four text styles.')
+          mathfont = Path('assets/fonts/latin-modern/latinmodern-math.otf')
+          data = (site/mathfont).read_bytes()
+          if not data.startswith(b'OTTO') or b'MATH' not in data[:2048] or data!=mathfont.read_bytes():
+              raise SystemExit('Invalid or missing OpenType math font')
+          print('Verified all four Roman faces and the Latin Modern Math font.')
           signature, counts, vector = json.loads(Path(os.environ['RUNNER_TEMP'],'verify.json').read_text())
           for name in ['index.html','research/index.html','teaching/index.html','assets/css/notes.css','assets/css/site.css','assets/js/reader.js']:
               if not (site/name).is_file():
