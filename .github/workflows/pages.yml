@@ -178,6 +178,26 @@ jobs:
               print('publish='+('false' if tracked else 'true'),file=out)
           print('Verified',len(pages),'pages.', 'Preview only.' if tracked else 'No weekly pages tracked in Git.')
           PY
+      - name: Bundle the Latin Modern Roman faces for course notes
+        run: |
+          set -euo pipefail
+          dest="$GITHUB_WORKSPACE/assets/fonts/latin-modern"
+          mkdir -p "$dest"
+          work=$(mktemp -d)
+          cd "$work"
+          if ! apt-get download fonts-lmodern; then
+            sudo apt-get -qq update
+            apt-get download fonts-lmodern
+          fi
+          dpkg-deb -x fonts-lmodern_*.deb package
+          for face in regular italic bold bolditalic; do
+            file="lmroman10-$face.otf"
+            source=$(find package/usr/share -type f -name "$file" -print -quit)
+            test -s "$source"
+            install -m 644 "$source" "$dest/$file"
+          done
+          install -m 644 package/usr/share/doc/fonts-lmodern/copyright "$dest/COPYRIGHT.txt"
+          find package/usr/share/doc -type f -iname '*license*' -exec cp -t "$dest" {} +
       - name: Build with the GitHub Pages version of Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
@@ -190,6 +210,11 @@ jobs:
           from pathlib import Path
           import json, os, re
           site = Path('_site')
+          for face in ('regular','italic','bold','bolditalic'):
+              font = Path('assets/fonts/latin-modern')/f'lmroman10-{face}.otf'
+              if not (site/font).read_bytes().startswith(b'OTTO') or (site/font).read_bytes()!=font.read_bytes():
+                  raise SystemExit('Missing or invalid Latin Modern font')
+          print('Verified Latin Modern Roman in all four text styles.')
           signature, counts, vector = json.loads(Path(os.environ['RUNNER_TEMP'],'verify.json').read_text())
           for name in ['index.html','research/index.html','teaching/index.html','assets/css/notes.css','assets/css/site.css','assets/js/reader.js']:
               if not (site/name).is_file():
