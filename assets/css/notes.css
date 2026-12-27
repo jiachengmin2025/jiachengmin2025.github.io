@@ -76,3 +76,37 @@ th{background:var(--soft);font:500 1rem var(--sans);text-align:left}
 .maths a{color:var(--accent);text-decoration:underline}
 .contents math{font-family:XITS,math;font-size:1em}
 .contents annotation{display:none}
+
+/* Full LaTeX pages share a single horizontal scroll position while zoomed. */
+.reader:has(.sheets) .reader-head{padding:30px 0 22px}
+.reader:has(.sheets) h1{margin:14px 0 8px}
+.sheet-tools,.sheet-tools label,.zoom-controls{display:flex;align-items:center}
+.sheet-tools{position:sticky;top:0;z-index:2;justify-content:space-between;gap:8px;background:white;border-bottom:1px solid var(--line);padding:8px 0;color:var(--accent);font-size:.94rem;font-variant-numeric:tabular-nums}
+.sheet-tools label{gap:8px}
+.sheet-tools select{font:inherit;color:inherit;border:1px solid var(--rule);border-radius:5px;background:white;padding:4px 7px;height:36px}
+.zoom-controls button{min-width:38px;min-height:38px;line-height:1;border-radius:5px;font-size:1.28rem}
+.zoom-controls [data-zoom=fit]{min-width:76px;font-size:.9rem}
+.zoom-controls button:hover{background:var(--soft);text-decoration:none}
+.zoom-controls button:disabled{opacity:.35;cursor:default}
+.sheets{overflow-x:auto;overscroll-behavior-x:contain;background:var(--soft);scrollbar-color:var(--rule) white}
+.sheet{width:var(--zoom,100%);margin-inline:auto;scroll-margin-top:62px;background:white;border:1px solid var(--line)}
+.sheet:first-child{border-top:0}
+.sheet+.sheet{margin-top:16px}
+.sheet img{display:block;width:100%;height:auto;max-width:none}
+@media(max-width:520px){
+ .reading .reader:has(.sheets){width:94%}
+ .reader:has(.sheets) .reader-head{padding:21px 0 15px}
+ .sheet-tools{font-size:.86rem}
+ .sheet-tools label{gap:5px}
+ .sheet-tools select{padding:3px 4px;font-size:1rem}
+ .zoom-controls button{min-width:34px}
+ .zoom-controls [data-zoom=fit]{min-width:63px;font-size:.84rem}
+}
+@media print{
+ .reading .wrap.reader:has(.sheets){width:100%;max-width:none}
+ .reader:has(.sheets) .reader-head,.sheet-tools{display:none}
+ .sheets{overflow:visible;background:white}
+ .sheet,.sheet+.sheet{margin:0 auto;width:100%;border:0;break-inside:avoid}
+ .sheet+.sheet{break-before:page}
+ .sheet img{max-height:98vh;object-fit:contain}
+}
