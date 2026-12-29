@@ -63,7 +63,10 @@ jobs:
           pages = data['notes']
           # Accept either the complete previous site or the complete new selection, never part of a course.
           weeks = {'actl30004':'02 03 04 05 06-07 08 09 10 11 12',
-                   'actl40004':'01 02 03 04 05-06 06 07 08 10 11'}
+                   'actl40004':'01 02 03 04 05 06 07 08 10 11'}
+          # Keep accepting the previous complete snapshot until the new one arrives.
+          if '_teaching/actl40004/week-05-06.md' in pages:
+              weeks['actl40004'] = '01 02 03 04 05-06 06 07 08 10 11'
           new_course = any(p.startswith('_teaching/actl30006/') for p in pages)
           coursefile = Path('_teaching/actl30006.md')
           if new_course:
@@ -139,6 +142,13 @@ jobs:
                         and not re.search(r'\\[a-zA-Z]+|<annotation|data-(?:latex|tex)|\$\$|<script|<iframe|\{\{|\{%',value,re.I), 'Unexpected source or markup')
                   outputs[key] = value.encode()
                   counts[key[1:-3]] = value.count('<math ')
+          if '_teaching/actl40004/week-05.md' in pages:
+              # Preserve links from the original combined label, without listing a second note.
+              outputs['teaching/actl40004/week-05-06/index.html'] = (
+                  b'<!doctype html><html lang="en"><meta charset="utf-8"><title>Week 5 Notes</title>'
+                  b'<link rel="canonical" href="/teaching/actl40004/week-05/">'
+                  b'<meta http-equiv="refresh" content="0; url=/teaching/actl40004/week-05/">'
+                  b'<a href="/teaching/actl40004/week-05/">Week 5 Notes</a></html>')
           tracked = set(subprocess.check_output(['git','ls-files','-z']).decode().split('\0')) & set(outputs)
           check(not tracked or tracked==set(outputs), 'Unexpected files in website Git tree')
           for key, body in outputs.items():
@@ -260,6 +270,16 @@ jobs:
                   if ('/'+path+'/' not in menu or not n or page.count('<math ')!=n or
                           re.search(r'<annotation|application/x-tex|data-latex|<merror|\\(?:frac|mathbb|begin)\b',page,re.I)):
                       raise SystemExit('Check the weekly collection and formula counts')
+              if 'teaching/actl40004/week-05' in counts:
+                  root = site/'teaching/actl40004'
+                  menu = (root/'index.html').read_text()
+                  for w in (5, 6):
+                      title = f'Week {w} Notes'
+                      page = (root/f'week-{w:02d}/index.html').read_text()
+                      if title not in menu or f'<h1>{title}</h1>' not in page:
+                          raise SystemExit('Check the ACTL40004 note titles')
+                  if 'week-05-06' in menu or not (root/'week-05-06/index.html').is_file():
+                      raise SystemExit('Check the Week 5 link and its redirect')
               if 'teaching/actl30006/week-02' in counts:
                   root = site/'teaching/actl30006'
                   if '/teaching/actl30006/' not in (site/'teaching/index.html').read_text():
