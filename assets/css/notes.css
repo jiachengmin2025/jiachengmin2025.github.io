@@ -46,6 +46,8 @@ aside,.chapter{min-width:0}
 }
 /* In WebKit, inheriting -webkit-right would also move individual math symbols. */
 .maths mtable[columnalign^="right left"][columnspacing^="0em"] > mtr > mtd > *{text-align:start}
+/* In cases, both the expression and the condition start at the left of their column. */
+.maths mtable[columnalign="left left"] > mtr > mtd{text-align:left}
 .equation,.table-scroll,.inline-equation{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--underline) var(--soft)}
 .equation{display:block;min-width:0;padding:.68rem .2rem;margin:.5em 0}
 .equation math{width:max-content;margin-inline:auto}
