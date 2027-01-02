@@ -36,6 +36,16 @@ aside,.chapter{min-width:0}
 .maths figure{margin:24px auto}.maths figure img{max-width:100%;height:auto}
 .maths math{font-family:"Latin Modern Math",math;font-size:1.09em;line-height:normal}
 .maths math annotation{display:none}
+/* Keep both sides of each LaTeX & together when MathML columnalign is ignored.
+   KaTeX adds spacer and equation-number cells to numbered rows. */
+.maths mtable[columnalign^="right left"][columnspacing^="0em"] > mtr > :nth-child(odd of mtd:not(.mtr-glue,.mml-eqn-num)){
+  text-align:right;text-align:-webkit-right;padding-right:0
+}
+.maths mtable[columnalign^="right left"][columnspacing^="0em"] > mtr > :nth-child(even of mtd:not(.mtr-glue,.mml-eqn-num)){
+  text-align:left;padding-left:0
+}
+/* In WebKit, inheriting -webkit-right would also move individual math symbols. */
+.maths mtable[columnalign^="right left"][columnspacing^="0em"] > mtr > mtd > *{text-align:start}
 .equation,.table-scroll,.inline-equation{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--underline) var(--soft)}
 .equation{display:block;min-width:0;padding:.68rem .2rem;margin:.5em 0}
 .equation math{width:max-content;margin-inline:auto}
